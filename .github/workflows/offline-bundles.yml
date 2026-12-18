@@ -7,6 +7,9 @@ on:
       tag:
         description: Release tag to (re)build
         required: true
+      cojudge-ref:
+        description: cojudge/cojudge ref providing `plugin pack` (Go needs 0.14.10+)
+        default: main
 permissions:
   contents: write
 jobs:
@@ -14,3 +17,4 @@ jobs:
     uses: cojudge/plugins/.github/workflows/offline-bundles.yml@main
     with:
       tag: ${{ github.event.release.tag_name || inputs.tag }}
+      cojudge-ref: ${{ inputs.cojudge-ref || 'main' }}
